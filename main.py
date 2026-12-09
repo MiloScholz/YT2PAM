@@ -2,10 +2,10 @@ from functions.ffmpeg_checker import ffmpeg_checker
 from functions.xml_checker import xml_checker
 from functions.xml_reader import xml_reader
 from functions.is_file_unique import is_file_unique
+from functions.length_checker import length_checker
 import sys
 import os
 import time
-import yt_dlp
 import shutil
 
 
@@ -25,11 +25,13 @@ def main():
 
 
     # Continuously check for .xml files in the drop_XML_here folder.
+    discarded_files = 0
+    
     while True :
         xml_file = xml_checker()
 
         if xml_file == False :
-            time.sleep(10)
+            time.sleep(2)
             continue
 
         else :
@@ -41,15 +43,23 @@ def main():
 
         # Verify if song hasn't already been uploaded
         if is_file_unique(song_details) == 1 :
-            shutil.move(rf"C:\Users\milo.scholz\python\YT2PAM\drop_XML_here\{xml_file}", r"C:\Users\milo.scholz\python\YT2PAM\discarded_xml")
+            shutil.move(rf"C:\Users\milo.scholz\python\YT2PAM\drop_XML_here\{xml_file}", rf"C:\Users\milo.scholz\python\YT2PAM\discarded_xml\{discarded_files}_{xml_file}")
+            discarded_files += 1
             print("Le mp3 est déjà uploadé sur le PAM. Le fichier xml à été mis de côté.")
             time.sleep(20)
 
         else :
             pass
 
+        # Check video length
+        duration = length_checker(song_details)
+
+        #Download MP3
 
 
 
-
-main()
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nYT2PAM stopped by user.")
