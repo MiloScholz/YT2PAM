@@ -2,7 +2,7 @@ import xml.etree.ElementTree as ET
 
 def xml_reader(xml_file):
 
-    tree = ET.parse(r{mxl_file})
+    tree = ET.parse(xml_file)
     root = tree.getroot()
     song_title = root.find("title").text
     song_description = root.find("description").text
