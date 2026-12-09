@@ -18,14 +18,19 @@ def main():
         token = os.environ["PAM_TOKEN"]
 
         # Continuously check for .xml files in the drop_XML_here folder.
-        xml_files = 0
+        xml_file = 0
         while True :
-            xml_files = xml_checker()
-            if xml_files == [] :
-                continue
-            else : 
+            xml_file = xml_checker()
+            if xml_file == False :
+                pass
+            else :
+                print(f"File found in directory : {xml_file}")
                 break
-        print(xml_files)
+
+        # Read XML file and return information
+        song_details = xml_reader(xml_file)
+        
+
 
     except KeyError :
         print("Error : Please define PAM access token as environment variable")

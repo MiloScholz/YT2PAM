@@ -9,5 +9,7 @@ Permet de débugguer facilement.
 
 Avant tout j'ai créé l'environnement virtuel et créé le versioning avec git (puis publié sur github).
 
+J'ai aussi ajouté des fonctionnalités : la vérification préalable de la présence de ffmpeg et la présence d'un token en tant que variable d'environnement.
+
 # JALON 1
 - 
