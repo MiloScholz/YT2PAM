@@ -9,13 +9,13 @@ def main():
     try:
             
         # Verify if ffmpeg is installed
-            if ffmpeg_checker == False :
-                sys.exit("Error : Please install ffmpeg.")
-            else :
-                pass
+        if ffmpeg_checker == False :
+            sys.exit("Error : Please install ffmpeg.")
+        else :
+            pass
 
         # Assign PAM token from environment variable
-        # token = os.environ["PAM_TOKEN"]
+        token = os.environ["PAM_TOKEN"]
 
         # Continuously check for .xml files in the drop_XML_here folder.
         xml_files = 0
@@ -27,7 +27,8 @@ def main():
                 break
         print(xml_files)
 
-    # except KeyError :
+    except KeyError :
+        print("Error : Please define PAM access token as environment variable")
 
 
 
