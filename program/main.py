@@ -1,6 +1,6 @@
-from ffmpeg_checker import ffmpeg_checker
-from xml_checker import xml_checker
-from xml_reader import xml_reader
+from program.ffmpeg_checker import ffmpeg_checker
+from program.xml_checker import xml_checker
+from program.xml_reader import xml_reader
 import sys
 import os
 
