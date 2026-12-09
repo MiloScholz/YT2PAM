@@ -1,5 +1,3 @@
-import xml.etree.ElementTree as ET
-import json
 import os
 
 def xml_checker():
@@ -12,9 +10,6 @@ def xml_checker():
         else :
            continue
     return file_list
-
-
-
 
 
 

@@ -1,16 +1,34 @@
+from ffmpeg_checker import ffmpeg_checker
 from xml_checker import xml_checker
+import sys
+import os
+
 
 def main():
 
-    # Continuously check for .xml files in the drop_XML_here folder.
-    xml_files = 0
-    while True :
-        xml_files = xml_checker()
-        if xml_files == [] :
-            continue
-        else : 
-            break
-    print(xml_files)
+    try:
+            
+        # Verify if ffmpeg is installed
+            if ffmpeg_checker == False :
+                sys.exit("Error : Please install ffmpeg.")
+            else :
+                pass
+
+        # Assign PAM token from environment variable
+        # token = os.environ["PAM_TOKEN"]
+
+        # Continuously check for .xml files in the drop_XML_here folder.
+        xml_files = 0
+        while True :
+            xml_files = xml_checker()
+            if xml_files == [] :
+                continue
+            else : 
+                break
+        print(xml_files)
+
+    # except KeyError :
+
 
 
     
