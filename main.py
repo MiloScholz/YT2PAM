@@ -1,6 +1,6 @@
-from program.ffmpeg_checker import ffmpeg_checker
-from program.xml_checker import xml_checker
-from program.xml_reader import xml_reader
+from functions.ffmpeg_checker import ffmpeg_checker
+from functions.xml_checker import xml_checker
+from functions.xml_reader import xml_reader
 import sys
 import os
 
@@ -31,6 +31,8 @@ def main():
         # Read XML file and return information
         song_details = xml_reader(rf"C:\Users\milo.scholz\python\YT2PAM\drop_XML_here\{xml_file}")
         print(song_details)
+
+        
 
 
     except KeyError :
