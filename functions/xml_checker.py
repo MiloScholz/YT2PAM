@@ -15,4 +15,3 @@ def xml_checker():
 
 if __name__ == "__main__" :
     print(xml_checker())
-    
