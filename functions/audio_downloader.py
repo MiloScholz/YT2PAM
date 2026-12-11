@@ -1,6 +1,6 @@
 import yt_dlp
 
-def audio_downloader():
+def audio_downloader(song_details):
 
     with yt_dlp.YoutubeDL(
         {
@@ -14,7 +14,7 @@ def audio_downloader():
             ],
         }
     ) as ydl:
-        info = ydl.extract_info(uri, download=True)
+        info = ydl.extract_info(song_details["uri"], download=True)
 
     audio_path = f"MP3_files_local/{info['id']}.mp3"
 
