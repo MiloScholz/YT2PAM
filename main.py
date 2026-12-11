@@ -8,6 +8,7 @@ from functions.logs import logs
 from functions.pam_healthcheck import pam_healthcheck
 from functions.asset_maker import asset_maker
 from functions.json_config import json_config
+from functions.mp3_uploader import mp3_uploader
 
 import sys
 import os
@@ -16,7 +17,6 @@ import shutil
 import logging
 import xml.etree.ElementTree as ET
 import yt_dlp
-import json
 import requests
 
 
@@ -100,8 +100,8 @@ def main():
             # Create asset
             asset_id = asset_maker(token, pam_url, pam_name, song_details)
 
-
-
+            # Upload the mp3 file
+            mp3_uploader(token, pam_url, audio_path, asset_id)
 
 
             # Place the xml file into the downloaded_xml folder.
