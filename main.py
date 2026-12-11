@@ -6,6 +6,8 @@ from functions.length_checker import length_checker
 from functions.audio_downloader import audio_downloader
 from functions.logs import logs
 from functions.pam_healthcheck import pam_healthcheck
+from functions.asset_maker import asset_maker
+from functions.json_config import json_config
 
 import sys
 import os
@@ -15,6 +17,7 @@ import logging
 import xml.etree.ElementTree as ET
 import yt_dlp
 import json
+import requests
 
 
 def main():
@@ -39,21 +42,8 @@ def main():
         logging.critical("Please define PAM access token as environment variable")
         sys.exit(1)
 
-    # Define PAM url
-    try :
-        with open(r"config_files/pam_parameters.json", "r") as file:
-            pam_parameters = json.load(file)
-            pam_url = pam_parameters["pam"]["url"]         
-    except json.JSONDecodeError:
-        logging.critical("Invalid JSON file.")
-        sys.exit(1)
-    except FileNotFoundError:
-        logging.critical("PAM configuration file not found.")
-        sys.exit(1)
-    except KeyError:
-        logging.critical("Missing parameter in PAM configuration.")
-        sys.exit(1)
-
+    # Define PAM url and PAM name
+    pam_url, pam_name = json_config()
 
     # Initialize counters
     discarded_files = 0
@@ -108,6 +98,7 @@ def main():
             audio_path = audio_downloader(song_details)
 
             # Create asset
+            asset_id = asset_maker(token, pam_url, pam_name, song_details)
 
 
 
@@ -118,6 +109,11 @@ def main():
             shutil.move(rf"drop_XML_here/{xml_file}", rf"xml_archive/downloaded_xml/{downloaded_files}_{xml_file}")
             downloaded_files += 1
             continue
+
+
+
+
+
 
         # Exceptions raised by the program
         except ET.ParseError:
@@ -134,7 +130,24 @@ def main():
             logging.error("Video download failed.")
             failed_files = failed(xml_file, failed_files)
             continue
-    
+
+        except requests.exceptions.HTTPError as e:
+            if e.response.status_code == 507 :
+                logging.error("No space left on PAM. Please notify the teacher.")
+            logging.error(f"PAM HTTP error: {e}")
+            failed_files = failed(xml_file, failed_files)
+            continue
+
+        except requests.exceptions.Timeout:
+            logging.error("PAM request timed out.")
+            failed_files = failed(xml_file, failed_files)
+            continue
+
+        except requests.exceptions.ConnectionError:
+            logging.error("Connection to PAM failed.")
+            failed_files = failed(xml_file, failed_files)
+            continue
+            
 
 
 
