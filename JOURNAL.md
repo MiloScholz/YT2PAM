@@ -33,9 +33,16 @@ J'ai aussi ajouté des fonctionnalités : la vérification préalable de la pré
     Si c'est un doublon, le ficher xml est supprimé et l'utilisateur est informé.
     On retourne ensuite à l'analyse du dossier après un petit temps mort.
 
-    Origine de l'idée : Jalon 6, mais la partie d'effacer le xml est de moi.
+    Origine de l'idée : Jalon 6.
 
-# Fonctionnalité 5 :
+# Fonctionnalité 5 : length_checker
+    Vérifie la durée de l'audio qui s'apprête à être téléchargé.
+    Si celui-ci est strictement supérieur à 10 minutes, son xml sera mis de côté.
+
+    Origine de l'idée : Jalon 4, mais la partie déplacer.
+
+# Fonctionnalité 6 : audio_downloader
+    Télécharge l'audio et le convertit en mp3 avec ffmpeg dont nous avons au préalable vérifié la présence.
 
 
 
