@@ -3,6 +3,7 @@ from functions.xml_checker import xml_checker
 from functions.xml_reader import xml_reader
 from functions.is_file_unique import is_file_unique
 from functions.length_checker import length_checker
+from functions.audio_downloader import audio_downloader
 import sys
 import os
 import time
@@ -53,8 +54,19 @@ def main():
 
         # Check video length
         duration = length_checker(song_details)
+        if duration > 600 :
+            print("This audio cannot be downloaded, as it is above the length limit (10 minutes).\nXML has been discarded.")
+            shutil.move(rf"drop_XML_here/{xml_file}", rf"discarded_xml/{discarded_files}_{xml_file}")
+            discarded_files += 1
+            continue
+        else :
+            pass
 
         #Download MP3
+        audio_path = audio_downloader(song_details)
+        
+
+        
 
 
 
