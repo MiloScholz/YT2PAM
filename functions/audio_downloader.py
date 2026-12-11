@@ -2,25 +2,23 @@ import yt_dlp
 
 def audio_downloader():
 
-with yt_dlp.YoutubeDL(
-    {
-        # Fichier nommé d'après l'identifiant de la vidéo : un titre peut
-        # contenir des caractères interdits dans un nom de fichier
-        "outtmpl": "tmp_audio/%(id)s.%(ext)s",
-        "format": "bestaudio/best",
-        "quiet": True,
-        "postprocessors": [
-            {"key": "FFmpegExtractAudio", "preferredcodec": "mp3"}
-        ],
-    }
-) as ydl:
-    info = ydl.extract_info(uri, download=True)
+    with yt_dlp.YoutubeDL(
+        {
+            # Fichier nommé d'après l'identifiant de la vidéo : un titre peut
+            # contenir des caractères interdits dans un nom de fichier
+            "outtmpl": "MP3_files_local/%(id)s.%(ext)s",
+            "format": "bestaudio/best",
+            "quiet": True,
+            "postprocessors": [
+                {"key": "FFmpegExtractAudio", "preferredcodec": "mp3"}
+            ],
+        }
+    ) as ydl:
+        info = ydl.extract_info(uri, download=True)
 
-audio_path = f"tmp_audio/{info['id']}.mp3"
+    audio_path = f"MP3_files_local/{info['id']}.mp3"
 
-
-
-
+    return audio_path
 
 
 
