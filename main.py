@@ -5,6 +5,7 @@ from functions.is_file_unique import is_file_unique
 from functions.length_checker import length_checker
 from functions.audio_downloader import audio_downloader
 from functions.logs import logs
+from functions.pam_healthcheck import pam_healthcheck
 
 import sys
 import os
@@ -13,6 +14,7 @@ import shutil
 import logging
 import xml.etree.ElementTree as ET
 import yt_dlp
+import json
 
 
 def main():
@@ -37,21 +39,37 @@ def main():
         logging.critical("Please define PAM access token as environment variable")
         sys.exit(1)
 
-    # Continuously check for .xml files in the drop_XML_here folder.
+    # Define PAM url
+    try :
+        with open(r"config_files/pam_parameters.json", "r") as file:
+            pam_parameters = json.load(file)
+            pam_url = pam_parameters["pam"]["url"]         
+    except json.JSONDecodeError:
+        logging.critical("Invalid JSON file.")
+        sys.exit(1)
+    except FileNotFoundError:
+        logging.critical("PAM configuration file not found.")
+        sys.exit(1)
+    except KeyError:
+        logging.critical("Missing parameter in PAM configuration.")
+        sys.exit(1)
+
+
+    # Initialize counters
     discarded_files = 0
     downloaded_files = 0
     failed_files = 0
 
     logging.info("Program Started")
+
     
     while True :
         try :
+            # Continuously check for .xml files in the drop_XML_here folder.
             xml_file = xml_checker()
-
             if xml_file == False :
                 time.sleep(2)
                 continue
-
             else :
                 logging.info(f"File found in directory : {xml_file}")
 
@@ -80,6 +98,11 @@ def main():
                 continue
             else :
                 pass
+
+            if not pam_healthcheck(pam_url):
+                logging.warning("Retrying in 60 seconds")
+                time.sleep(60)
+                continue
 
             # Download MP3 file.
             audio_path = audio_downloader(song_details)
@@ -111,6 +134,7 @@ def main():
             logging.error("Video download failed.")
             failed_files = failed(xml_file, failed_files)
             continue
+    
 
 
 
