@@ -1,8 +1,8 @@
-import yt_dlp as ydl
+import yt_dlp
 
 def length_checker(song_details):
 
-    info = ydl.YoutubeDL({"quiet": True}).extract_info(song_details["uri"], download=False)
+    info = yt_dlp.YoutubeDL({"quiet": True}).extract_info(song_details["uri"], download=False)
 
     duration = info.get("duration")
 

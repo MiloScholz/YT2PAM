@@ -6,7 +6,7 @@ def is_file_unique(song_details):
     double = False
 
     try :
-        with open(r"C:\Users\milo.scholz\python\YT2PAM\functions\uploaded_songs.json", "r") as file:
+        with open(r"functions/uploaded_songs.json", "r") as file:
             song_library = json.load(file)
         for song in song_library["songs"]:
             if song["uri"] == song_details["uri"] :

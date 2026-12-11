@@ -38,14 +38,14 @@ def main():
             print(f"File found in directory : {xml_file}")
 
         # Read XML file and return information
-        song_details = xml_reader(rf"C:\Users\milo.scholz\python\YT2PAM\drop_XML_here\{xml_file}")
+        song_details = xml_reader(rf"drop_XML_here/{xml_file}")
         print(song_details)
 
         # Verify if song hasn't already been uploaded
         if is_file_unique(song_details) == 1 :
-            shutil.move(rf"C:\Users\milo.scholz\python\YT2PAM\drop_XML_here\{xml_file}", rf"C:\Users\milo.scholz\python\YT2PAM\discarded_xml\{discarded_files}_{xml_file}")
+            shutil.move(rf"drop_XML_here/{xml_file}", rf"discarded_xml/{discarded_files}_{xml_file}")
             discarded_files += 1
-            print("Le mp3 est déjà uploadé sur le PAM. Le fichier xml à été mis de côté.")
+            print("The mp3 is already uploaded to the PAM, your xml file has been discarded.")
             time.sleep(20)
 
         else :
