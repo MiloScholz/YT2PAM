@@ -10,6 +10,7 @@ from functions.asset_maker import asset_maker
 from functions.json_config import json_config
 from functions.mp3_uploader import mp3_uploader
 from functions.media_status_checker import media_status_checker
+from functions.history_updater import history_updater
 
 import sys
 import os
@@ -116,12 +117,19 @@ def main():
                     failed_files = failed(xml_file, failed_files)
                     continue
 
+            # Add the song to the upladed_songs json file.
+            history_updater(song_details)
+
+            # Delete the .mp3 file once uploaded
+            os.remove(audio_path)
+            logging.info("Temporary MP3 file deleted.")
+
             
 
             # Place the xml file into the uploaded_xml folder.
+            shutil.move(rf"drop_XML_here/{xml_file}", rf"xml_archive/uploaded_xml/{xml_file}")
             logging.info("XML file placed into archive.")
-            shutil.move(rf"drop_XML_here/{xml_file}", rf"xml_archive/uploaded_xml/{uploaded_files}_{xml_file}")
-            uploaded_files += 1
+            logging.info("Checking for next song.")
             continue
 
 
