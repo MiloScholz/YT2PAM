@@ -9,6 +9,7 @@ from functions.pam_healthcheck import pam_healthcheck
 from functions.asset_maker import asset_maker
 from functions.json_config import json_config
 from functions.mp3_uploader import mp3_uploader
+from functions.media_status_checker import media_status_checker
 
 import sys
 import os
@@ -47,7 +48,7 @@ def main():
 
     # Initialize counters
     discarded_files = 0
-    downloaded_files = 0
+    uploaded_files = 0
     failed_files = 0
 
     logging.info("Program Started")
@@ -103,11 +104,24 @@ def main():
             # Upload the mp3 file
             mp3_uploader(token, pam_url, audio_path, asset_id)
 
+            # Verify that the media file has been uploaded
+            for attempt in range(3):
+                if media_status_checker(pam_url, asset_id) == True :
+                    break
+                logging.warning(f"Media unavailable. Attempt {attempt + 1}/3.Retrying in 5 seconds.")
+                if attempt < 2:
+                    time.sleep(5)
+                else:
+                    logging.error("Media unavailable after 3 attempts.")
+                    failed_files = failed(xml_file, failed_files)
+                    continue
 
-            # Place the xml file into the downloaded_xml folder.
-            logging.info("MP3 Downloaded and XML file placed into archive.")
-            shutil.move(rf"drop_XML_here/{xml_file}", rf"xml_archive/downloaded_xml/{downloaded_files}_{xml_file}")
-            downloaded_files += 1
+            
+
+            # Place the xml file into the uploaded_xml folder.
+            logging.info("XML file placed into archive.")
+            shutil.move(rf"drop_XML_here/{xml_file}", rf"xml_archive/uploaded_xml/{uploaded_files}_{xml_file}")
+            uploaded_files += 1
             continue
 
 
