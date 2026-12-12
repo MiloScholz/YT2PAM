@@ -176,7 +176,7 @@ def main():
             xml_archiver(xml_file, "failed_xml")
             continue
 
-         finally:
+        finally:
             if audio_path is not None and os.path.isfile(audio_path):
                 try:
                     os.remove(audio_path)

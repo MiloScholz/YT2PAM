@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<song>
+  <title>Invalid video ID</title>
+  <description>YT2PAM functional test</description>
+  <uri>https://www.youtube.com/watch?v=invalid</uri>
+</song>

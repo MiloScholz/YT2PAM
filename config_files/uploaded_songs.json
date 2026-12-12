@@ -3,6 +3,10 @@
         {
             "name": "Test",
             "uri": "https://www.youtube.com/watch?v=T2_RGcWVUTU"
+        },
+        {
+            "name": "Me at the zoo",
+            "uri": "https://www.youtube.com/watch?v=jNQXAC9IVRw"
         }
     ]
 }

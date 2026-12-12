@@ -4,13 +4,6 @@ import logging
 
 def is_file_unique(song_details):
 
-import json
-import sys
-import logging
-
-
-def is_file_unique(song_details):
-
     try:
         with open("config_files/uploaded_songs.json", "r", encoding="utf-8") as file:
             song_library = json.load(file)
