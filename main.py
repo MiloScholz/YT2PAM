@@ -11,6 +11,7 @@ from functions.json_config import json_config
 from functions.mp3_uploader import mp3_uploader
 from functions.media_status_checker import media_status_checker
 from functions.history_updater import history_updater
+from functions.directories_setup import directories_setup
 
 import sys
 import os
@@ -26,6 +27,9 @@ def main():
 
     # Run program from main.py root folder
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+    # Create required directories
+    directories_setup()
 
     # Setup logging
     logs()
@@ -112,10 +116,10 @@ def main():
                 logging.warning(f"Media unavailable. Attempt {attempt + 1}/3.Retrying in 5 seconds.")
                 if attempt < 2:
                     time.sleep(5)
-                else:
-                    logging.error("Media unavailable after 3 attempts.")
-                    failed_files = failed(xml_file, failed_files)
-                    continue
+            else:
+                logging.error("Media unavailable after 3 attempts.")
+                failed_files = failed(xml_file, failed_files)
+                continue
 
             # Add the song to the upladed_songs json file.
             history_updater(song_details)
@@ -131,9 +135,6 @@ def main():
             logging.info("XML file placed into archive.")
             logging.info("Checking for next song.")
             continue
-
-
-
 
 
 

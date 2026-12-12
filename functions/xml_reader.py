@@ -11,6 +11,3 @@ def xml_reader(xml_file):
     song_details = dict(title = song_title, description = song_description, uri = song_uri)
 
     return song_details
-
-if __name__ == "__main__" :
-    print(xml_reader())
