@@ -6,8 +6,7 @@ def length_checker(song_details):
 
     duration = info.get("duration")
 
+    if duration is None:
+        raise ValueError("Unable to determine video duration.")
+
     return duration
-
-
-if __name__ == "__main__" :
-    print(xml_checker())

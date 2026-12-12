@@ -4,25 +4,31 @@ import logging
 
 def is_file_unique(song_details):
 
-    double = False
+import json
+import sys
+import logging
 
-    try :
-        with open(r"config_files/uploaded_songs.json", "r") as file:
+
+def is_file_unique(song_details):
+
+    try:
+        with open("config_files/uploaded_songs.json", "r", encoding="utf-8") as file:
             song_library = json.load(file)
+
         for song in song_library["songs"]:
-            if song["uri"] == song_details["uri"] :
-                double = True
-            else :
-                pass
+            if song["uri"] == song_details["uri"]:
+                return 1
 
-        if double == True :
-            return 1
-        else :
-            return 0
+        return 0
 
-    except json.JSONDecodeError:
-        logging.critical("Invalid JSON file.")
+    except json.JSONDecodeError as e:
+        logging.critical(f"Invalid song history JSON: {e}")
         sys.exit(1)
 
-if __name__ == "__main__" :
-    print(is_file_unique())
+    except FileNotFoundError:
+        logging.critical("Song history file not found.")
+        sys.exit(1)
+
+    except KeyError as e:
+        logging.critical(f"Missing key in song history or song details: {e}")
+        sys.exit(1)
