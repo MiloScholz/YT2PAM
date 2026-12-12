@@ -113,6 +113,69 @@ Anticipation de l'amélioration 3 en récupérant directement le token depuis la
 
 **Difficultés rencontrées :** définition et suppression des variables d'environnement sous PowerShell, récupération avec `os.environ` et gestion de `KeyError`.
 
-________________________________________________________________________________________________________________________________________________________________
+## Fonctionnalité 12 : pam_healthcheck
+
+Vérification de la disponibilité du PAM par une requête HTTP GET avant le téléchargement du MP3. En cas d'indisponibilité, le programme attend 60 secondes avant une nouvelle tentative.
+
+**Origine de l'idée :** initiative personnelle pour améliorer la robustesse du programme.
+
+**Difficultés rencontrées :** découverte de `requests`, gestion des erreurs réseau et des timeouts.
+
+## Fonctionnalité 13 : asset_maker
+
+Création d'un asset sur le PAM par une requête HTTP POST authentifiée, transmission des métadonnées au format JSON et récupération de l'identifiant unique de l'asset.
+
+**Origine de l'idée :** jalon 2 et documentation de l'API du PAM.
+
+**Difficultés rencontrées :** construction des headers, authentification Bearer et compréhension de `raise_for_status()`.
+
+## Fonctionnalité 14 : json_config
+
+Création d'une fonction dédiée à la lecture du fichier de configuration JSON, permettant actuellement de récupérer l'URL du PAM et le nom de l'auteur.
+
+**Origine de l'idée :** amélioration 2 et volonté de conserver une architecture modulaire.
+
+**Difficultés rencontrées :** accès aux dictionnaires imbriqués, retour de plusieurs variables et gestion des exceptions liées à la configuration.
+
+## Fonctionnalité 15 : upload_mp3
+
+Envoi du fichier MP3 vers l'asset précédemment créé par une requête HTTP PUT authentifiée.
+
+**Origine de l'idée :** jalon 3 et documentation de l'API du PAM.
+
+**Difficultés rencontrées :** lecture d'un fichier en mode binaire, transmission des données brutes et compréhension du header `Content-Type`.
+
+## Fonctionnalité 16 : gestion des exceptions HTTP
+
+Extension de la gestion des exceptions aux erreurs HTTP, aux problèmes de connexion et aux timeouts. Traitement spécifique de l'erreur 507 pour inviter l'utilisateur à 
+prévenir l'enseignant.
+
+**Origine de l'idée :** cahier des charges relatif aux quatre familles d'erreurs.
+
+**Difficultés rencontrées :** distinction entre les exceptions réseau et HTTP, récupération du code de réponse depuis une exception.
+
+## Fonctionnalité 17 : media_status_checker
+
+Vérification de la disponibilité du MP3 sur le PAM via une requête GET sur l'endpoint `/assets/{asset_id}/media_status`. Exploitation du booléen `available` retourné par l'API.
+
+**Origine de l'idée :** jalon 3 et documentation de l'API du PAM.
+
+**Difficultés rencontrées :** identification du bon endpoint, analyse des réponses JSON et résolution d'une exception `KeyError` avec l'aide de l'IA.
+
+## Fonctionnalité 18 : vérification répétée du statut du média
+
+Implémentation d'une boucle permettant jusqu'à trois vérifications de la disponibilité du média, espacées de cinq secondes, avant de considérer le traitement comme un échec.
+
+**Origine de l'idée :** initiative personnelle pour anticiper un éventuel délai de disponibilité du média.
+
+**Difficultés rencontrées :** compréhension de `range()`, de l'instruction `break` et de la structure `for/else` avec l'aide de l'IA.
+
+## Complément à la fonctionnalité 9 : logs
+
+Correction de la configuration de la journalisation afin de conserver les messages DEBUG dans le fichier de logs sans les afficher dans le terminal.
+
+**Origine de l'idée :** besoin de débogage lors de l'intégration de l'API du PAM.
+
+**Difficultés rencontrées :** compréhension de la hiérarchie entre le niveau global de journalisation et les niveaux des handlers.
 
 # Utilisation de l'IA
