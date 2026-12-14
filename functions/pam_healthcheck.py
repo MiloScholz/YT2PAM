@@ -17,6 +17,6 @@ def pam_healthcheck(pam_url):
         logging.error("PAM connection timed out.")
         return False
 
-    except requests.exceptions.ConnectionError:
-        logging.error("Unable to connect to the PAM.")
+    except requests.exceptions.RequestException as e:
+        logging.error(f"Unable to connect to the PAM: {e}")
         return False

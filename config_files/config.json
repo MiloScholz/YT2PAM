@@ -11,7 +11,7 @@
         "max_duration": 600
     },
     "rss": {
-        "channels": ["UC_x5XG1OV2P6uZZ5FSM9Ttw"],
-        "videos_per_channel": 3
+    "channels": ["UC_x5XG1OV2P6uZZ5FSM9Ttw"],
+    "videos_per_channel": 1
     }
 }
