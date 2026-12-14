@@ -1,5 +1,6 @@
 import xml.etree.ElementTree as ET
 
+
 def xml_reader(xml_file):
 
     tree = ET.parse(xml_file)
@@ -8,7 +9,9 @@ def xml_reader(xml_file):
     song_description = root.find("description").text
     song_uri = root.find("uri").text
 
-    song_details = dict(title = song_title, description = song_description, uri = song_uri)
+    song_details = dict(
+        title=song_title, description=song_description, uri=song_uri
+    )
 
     if not song_title or not song_title.strip():
         raise ValueError("XML title is empty.")

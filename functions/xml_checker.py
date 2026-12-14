@@ -1,17 +1,10 @@
 import os
 
-def xml_checker():
 
-    xml_file = False
+def xml_checker(xml_directory):
 
-    for file in os.listdir(r"drop_XML_here") :
-        if file.endswith(".xml") :
-            xml_file = file
-        else :
-           continue
-    return xml_file
+    for file in os.listdir(xml_directory):
+        if file.endswith(".xml"):
+            return file
 
-
-
-if __name__ == "__main__" :
-    print(xml_checker())
+    return False

@@ -371,8 +371,20 @@ Le token d'authentification du PAM est conservé dans une variable d'environneme
 
 ## Bilan personnel intermédiaire
 
-L'utilisation de l'IA m'a permis d'accélérer mon apprentissage et de découvrir des mécanismes Python que je ne maîtrisais pas initialement, notamment les exceptions, les handlers de journalisation, les requêtes HTTP et la structure `try/except/finally`.
+L'utilisation de l'IA m'a permis d'accélérer mon apprentissage et de découvrir des mécanismes Python que je ne maîtrisais pas initialement, notamment les handlers de journalisation.
 
 Elle m'a également permis d'identifier des cas d'erreur auxquels je n'avais pas pensé lors de la conception initiale.
 
 Je souhaite néanmoins conserver la maîtrise des choix techniques et être capable d'expliquer le fonctionnement du code rendu, y compris lorsque certaines portions ont été générées par l'IA.
+
+
+
+
+
+# Choix de ne pas utiliser les docstrings
+
+Bien que les docstrings soient recommandées dans les conventions de développement Python et demandées dans la grille d'évaluation, j'ai choisi de ne pas les intégrer à mon projet.
+
+Je préfère utiliser des noms de fonctions explicites et des commentaires ciblés pour expliquer les différentes étapes du programme. Dans le cadre de ce projet, je considère que les docstrings alourdissent la lecture du code sans m'apporter suffisamment d'informations supplémentaires.
+
+Ce choix est volontaire et assumé, même s'il peut entraîner une perte de points sur le critère de qualité du code.

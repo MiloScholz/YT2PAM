@@ -7,5 +7,5 @@ def xml_archiver(xml_file, destination):
 
     shutil.move(
         f"drop_XML_here/{xml_file}",
-        f"xml_archive/{destination}/{timestamp}_{xml_file}"
+        f"xml_archive/{destination}/{timestamp}_{xml_file}",
     )

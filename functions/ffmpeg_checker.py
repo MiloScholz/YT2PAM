@@ -1,11 +1,8 @@
 import shutil
 
+
 def ffmpeg_checker():
-    if shutil.which("ffmpeg") == None :
+    if shutil.which("ffmpeg") is None:
         return False
-    else :
+    else:
         return True
-
-
-if __name__ == "__main__" :
-    print(ffmpeg_checker())

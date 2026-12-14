@@ -1,11 +1,10 @@
 import os
 
 
-def directories_setup():
+def directories_setup(xml_directory):
     directories = [
-        "drop_XML_here",
+        xml_directory,
         "MP3_files_local",
-        "logs",
         "config_files",
         "xml_archive/discarded_xml",
         "xml_archive/failed_xml",

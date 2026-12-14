@@ -1,6 +1,7 @@
 import requests
 import logging
 
+
 def pam_healthcheck(pam_url):
     try:
         response = requests.get(f"{pam_url}/health", timeout=10)
