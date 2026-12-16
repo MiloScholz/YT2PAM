@@ -127,7 +127,7 @@ Difficultés rencontrées : définition et suppression des variables d'environne
 
 ### Fonctionnalité 12 : pam_healthcheck
 
-Vérification de la disponibilité du PAM par une requête HTTP GET avant le téléchargement du MP3. En cas d'indisponibilité, le programme attend 60 secondes avant une nouvelle tentative.
+Vérification de la disponibilité du PAM par une requête HTTP GET avant le téléchargement du MP3. En cas d'indisponibilité, le programme attend avant une nouvelle tentative, selon l'intervalle de surveillance configuré.
 
 Origine de l'idée : initiative personnelle pour améliorer la robustesse du programme.
 
@@ -273,7 +273,7 @@ Difficultés rencontrées : adaptation des signatures de fonctions, notamment xm
 
 Lecture des flux RSS YouTube à partir des identifiants de chaînes configurés. Utilisation de feedparser pour extraire le titre, la description et l'URI des dernières vidéos dans le même format que xml_reader().
 
-Origine de l'idée : amélioration 1 du cahier des charges, avec aide de ChatGPT.
+Origine de l'idée : amélioration 1 du cahier des charges, avec une assistance IA.
 
 Difficultés rencontrées : identification de l'URL des flux, extraction des métadonnées et gestion des erreurs HTTP. J'ai intégré une requête requests.get() avec timeout avant le parsing afin de mieux contrôler les erreurs réseau. Une chaîne invalide retourne une liste vide et ne bloque pas la surveillance XML.
 
@@ -287,7 +287,7 @@ Difficultés rencontrées : réutilisation des fonctions existantes et gestion d
 
 ### Fonctionnalité 31 : intégration XML et RSS
 
-Adaptation du programme principal avec l'aide de ChatGPT pour mutualiser le traitement des deux sources. Chaque élément associe les métadonnées à un nom de fichier XML ou à None pour une vidéo RSS. L'archivage ne concerne que les XML. Une seconde vérification des doublons avant le traitement évite notamment de traiter deux fois une URI présente dans les deux sources.
+Adaptation du programme principal avec une assistance IA pour mutualiser le traitement des deux sources. Chaque élément associe les métadonnées à un nom de fichier XML ou à None pour une vidéo RSS. L'archivage ne concerne que les XML. Une seconde vérification des doublons avant le traitement évite notamment de traiter deux fois une URI présente dans les deux sources.
 
 Origine de l'idée : volonté de conserver un seul pipeline de traitement.
 
@@ -299,11 +299,11 @@ Configuration de Ruff dans ruff.toml avec une longueur maximale de 79 caractère
 
 Origine de l'idée : grille d'évaluation et volonté de faciliter l'installation.
 
-Difficultés rencontrées : sélection des règles Ruff, lignes trop longues et anciens blocs de test. Les vérifications Ruff effectuées avant la dernière modification de rss_reader ont réussi. Les essais sur le poste professionnel ont signalé l’absence de runtime JavaScript compatible.
+Difficultés rencontrées : sélection des règles Ruff, lignes trop longues et anciens blocs de test. Les vérifications Ruff finales ont réussi sous Windows et Ubuntu : les 21 fichiers Python sont correctement formatés. Les essais sur le poste professionnel ont signalé l’absence de runtime JavaScript compatible.
 
 ### Fonctionnalité 33 : documentation et publication
 
-Rédaction du README et du guide INSTALL avec l'aide d'un agent IA. Documentation des paramètres, du token, des dépendances, de l'arborescence et des procédures Windows, Linux et macOS. Préparation des exclusions Git pour les fichiers temporaires et caches. Le bilan critique de l’IA a été intégré au README. Ruff reste réservé au développement.
+Rédaction du README et du guide INSTALL avec une assistance IA. Documentation des paramètres, du token, des dépendances, de l'arborescence et des procédures Windows, Linux et macOS. Préparation des exclusions Git pour les fichiers temporaires et caches. Le bilan critique de l’IA a été intégré au README. Ruff reste réservé au développement.
 
 Origine de l'idée : critères de documentation et bonus Git/GitHub.
 
@@ -339,21 +339,82 @@ Difficultés rencontrées : erreur d'importation de xml_archiver, résolue avant
 | Doublon après redémarrage | Vidéo « Me at the zoo » reconnue dans l'historique, aucun nouvel upload lancé |
 | Flux RSS valide, une vidéo configurée | Une vidéo récupérée, contrôlée et déclarée admissible |
 | Connexion PAM depuis le réseau professionnel | Échec journalisé et nouvelle tentative annoncée après 60 secondes |
-| Ruff | Vérifications réussies avant la dernière modification de rss_reader |
+| Ruff | Vérifications finales réussies sous Windows et Ubuntu |
 
 
 Le test RSS a également produit des avertissements liés à l'absence de runtime JavaScript et à la vérification d'un certificat SSL. Le PAM était annoncé disponible ; une inspection TLS sur le réseau professionnel est une hypothèse, non une cause confirmée.
 
 
+## Validation finale sous Windows — 16 décembre 2026
+
+J'ai testé le pipeline RSS complet avec une première vidéo, puis trois chaînes YouTube configurées avec une vidéo par chaîne. Après validation de ces premiers traitements, j'ai porté le nombre de vidéos surveillées à trois par chaîne.
+
+| Test | Résultat observé |
+|---|---|
+| Flux RSS valide | Téléchargement, création de l'asset, upload et disponibilité du média confirmés |
+| Trois chaînes, une vidéo par chaîne | Trois vidéos traitées avec succès après plusieurs cycles |
+| Trois chaînes, trois vidéos par chaîne | Six nouvelles vidéos détectées après redémarrage ; les trois précédentes ne sont pas retraitées |
+| Erreurs temporaires HTTP 403 | Deux téléchargements initialement en échec ont finalement réussi lors des cycles suivants |
+| Historique et nettoyage | Ajout des vidéos traitées à l'historique et suppression des MP3 temporaires confirmés par les logs des traitements réussis |
+| Ruff | Aucune erreur de linting ; 21 fichiers correctement formatés |
+
+Origine de l'idée : validation de l'amélioration RSS et de la persistance de l'historique (jalon 6).
+
+Difficultés rencontrées : refus temporaires de YouTube et demandes de vérification anti-robot. J'ai conservé le fonctionnement existant : les vidéos RSS non traitées avec succès restent susceptibles d'être récupérées lors des cycles suivants. J'ai également déplacé le message indiquant le nombre de vidéos trouvées par chaîne du niveau INFO vers DEBUG afin de limiter les répétitions dans le terminal.
+
+## Préparation du dépôt GitHub
+
+J'ai retiré du suivi Git les caches Python et le fichier de logs, puis vérifié les exclusions définies dans `.gitignore`. J'ai préparé la configuration de distribution et remis l'historique à son état initial, sans inclure les données de mes essais.
+
+Origine de l'idée : bonus Git/GitHub et préparation du déploiement sur un autre système.
+
+Difficultés rencontrées : ajouter un fichier à `.gitignore` ne suffit pas lorsqu'il est déjà suivi par Git. J'ai utilisé `git rm --cached` pour retirer les fichiers concernés de l'index sans les supprimer localement.
+
+## Recette de déploiement sous Ubuntu — 16 décembre 2026
+
+J'ai cloné le dépôt GitHub dans une machine virtuelle Ubuntu 24.04.2 LTS existante et créé un nouvel environnement virtuel Python. L'objectif était de vérifier que le projet pouvait être installé et exécuté indépendamment de mon environnement de développement Windows.
+
+### Difficultés et corrections
+
+- **Dépendances :** le fichier `requirements.txt` publié était initialement vide. Après correction, j'ai pu installer les bibliothèques nécessaires. La dépendance `yt-dlp[default]` a ensuite été retenue pour inclure les composants standards de yt-dlp sans rendre Deno obligatoire.
+- **Archivage :** le premier traitement XML a réussi jusqu'à l'upload et à la mise à jour de l'historique, mais l'archivage a échoué. `directories_setup()` créait `processed_xml` alors que le programme utilisait `uploaded_xml`. J'ai corrigé le nom du dossier, publié la modification et récupéré la nouvelle version sur Ubuntu. Au redémarrage, la vidéo a été reconnue comme doublon et son XML a été archivé dans `discarded_xml`. Un nouvel essai a ensuite confirmé l'archivage dans `uploaded_xml` après un traitement réussi.
+- **Challenges JavaScript :** malgré la présence de Deno, yt-dlp signalait des échecs de résolution. La vérification des dépendances a montré que `yt-dlp-ejs` était absent. L'installation de `yt-dlp[default,deno]` a permis de résoudre les challenges lors d'un test indépendant avec `--simulate --verbose`, sans modifier le code Python. J'ai décidé de conserver Deno comme dépendance facultative et de documenter son installation.
+
+Origine de l'idée : initiative personnelle pour vérifier la portabilité du projet, avec une assistance IA pour le diagnostic des erreurs et les commandes de vérification.
+
+### Résultats des tests Ubuntu
+
+Environnement : Ubuntu 24.04.2 LTS, Python 3.12.3, FFmpeg 6.1.1, yt-dlp 2026.12.6, Deno 2.9.9 et yt-dlp-ejs 0.9.0.
+
+| Test | Résultat observé |
+|---|---|
+| Installation depuis GitHub et création du venv | Réussies après correction des dépendances |
+| Création automatique des dossiers | Confirmée après correction du dossier uploaded_xml |
+| Persistance de l'historique après redémarrage | Doublon détecté et XML archivé dans discarded_xml |
+| Résolution des challenges JavaScript | Confirmée par le test yt-dlp en mode simulation |
+| Nouveau XML valide | Téléchargement, conversion MP3, création de l'asset, upload et disponibilité du média confirmés |
+| Archivage après succès | XML archivé sans erreur |
+| Flux RSS valide | Une vidéo détectée et traitée avec succès |
+| Historique et nettoyage | Mise à jour de l'historique et suppression des MP3 confirmées pour les traitements réussis |
+| Ruff 0.17.7 | Aucune erreur de linting ; 21 fichiers correctement formatés |
+
+## Finalisation de la documentation
+
+J'ai actualisé le README et le guide INSTALL avec les résultats des tests Windows et Ubuntu, les instructions d'installation des dépendances, la configuration du token et l'installation facultative de Deno. J'ai conservé les instructions macOS en précisant que cette plateforme n'a pas été testée.
+
+Origine de l'idée : critères de documentation et résultats de la recette Linux, avec une assistance IA pour la rédaction.
+
+Difficultés rencontrées : distinguer les procédures proposées des scénarios effectivement validés et conserver une documentation cohérente avec les dépendances distribuées.
+
 ## Bilan final
 
-Le scénario nominal XML a été validé en conditions réelles avant l'intégration RSS. La persistance des doublons après redémarrage a ensuite été vérifiée. Les trois améliorations sont intégrées au code. L'intervalle de surveillance est désormais configurable ; les derniers essais utilisent 60 secondes.
+Les pipelines XML et RSS ont été validés en conditions réelles sous Windows et Ubuntu 24.04. La persistance de l'historique après redémarrage a été vérifiée sur les deux systèmes. Les trois améliorations sont intégrées au code. L'intervalle de surveillance est configurable ; les derniers essais utilisent 60 secondes. Les vérifications Ruff finales ont réussi sur les deux plateformes.
 
 J'ai décidé de ne pas réaliser les bonus d'interface graphique et de packaging pip afin de privilégier les fonctionnalités demandées, les tests et la documentation. Le bonus Git/GitHub est conservé.
 
 ## Utilisation de l'IA
 
-J'ai développé le programme initial en autonomie dans VS Code, sans utiliser d'assistant IA intégré à l'IDE, tel que Codex. L'aide d'un agent IA concernant le code s'est limitée à sa correction et à son nettoyage, à l'intégration du RSS et à la préparation des tests de vérification. Les tests ont été exécutés manuellement.
+J'ai développé le programme initial en autonomie dans VS Code, sans utiliser d'assistant IA intégré à l'IDE, tel que Codex. L'assistance IA concernant le code s'est limitée à sa correction et à son nettoyage, à l'intégration du RSS et à la préparation des tests de vérification. Les tests ont été exécutés manuellement.
 
 ### Regard critique
 
@@ -366,4 +427,4 @@ Les propositions de l'IA doivent être vérifiées par des tests. Le token PAM n
 
 J'ai choisi de ne pas intégrer ces éléments au projet. Je préfère conserver des noms de fonctions explicites et des commentaires ciblés, ainsi qu'une syntaxe que je maîtrise.
 
-L'agent IA m'a proposé à plusieurs reprises d'ajouter des annotations de types et des docstrings. J'ai refusé ces propositions afin de conserver le style de code que je souhaite utiliser pour ce projet. Ce choix ne signifie pas que ces conventions sont inutiles dans un contexte professionnel, seulement qu'ils ne correspondent pas à ce que je souhaite utiliser dans ce projet.
+L'assistant IA m'a proposé à plusieurs reprises d'ajouter des annotations de types et des docstrings. J'ai refusé ces propositions afin de conserver le style de code que je souhaite utiliser pour ce projet. Ce choix ne signifie pas que ces conventions sont inutiles dans un contexte professionnel, seulement qu'elles ne correspondent pas à ce que je souhaite utiliser dans ce projet.
