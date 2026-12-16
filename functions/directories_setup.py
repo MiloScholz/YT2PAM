@@ -8,7 +8,7 @@ def directories_setup(xml_directory):
         "config_files",
         "xml_archive/discarded_xml",
         "xml_archive/failed_xml",
-        "xml_archive/processed_xml",
+        "xml_archive/uploaded_xml",
     ]
 
     for directory in directories:
