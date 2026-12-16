@@ -1,7 +1,7 @@
 {
     "pam": {
         "url": "https://pam-ina.campus.colin.studio",
-        "author": "Milo Scholz"
+        "author": "example_name"
     },
     "watcher": {
         "polling_interval": 60,
@@ -11,7 +11,7 @@
         "max_duration": 600
     },
     "rss": {
-    "channels": ["UC_x5XG1OV2P6uZZ5FSM9Ttw"],
-    "videos_per_channel": 1
+        "channels": [],
+        "videos_per_channel": 3
     }
 }

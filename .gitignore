@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Ruff
+.ruff_cache/
+
+# Logs
+logs/*.log
+
+# Temporary audio files
+MP3_files_local/*.mp3
+
+# XML files
+drop_XML_here/*.xml
+xml_archive/**/*.xml
+
+# Environment variables
+.env

@@ -4,10 +4,7 @@ import requests
 
 
 def rss_reader(channel_id, videos_per_channel):
-    url = (
-        "https://www.youtube.com/feeds/videos.xml"
-        f"?channel_id={channel_id}"
-    )
+    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
 
     try:
         response = requests.get(url, timeout=10)
@@ -20,9 +17,7 @@ def rss_reader(channel_id, videos_per_channel):
     feed = feedparser.parse(response.content)
 
     if feed.bozo:
-        logging.error(
-            f"Invalid RSS feed {channel_id}: {feed.bozo_exception}"
-        )
+        logging.error(f"Invalid RSS feed {channel_id}: {feed.bozo_exception}")
         return []
 
     songs = []
@@ -36,6 +31,6 @@ def rss_reader(channel_id, videos_per_channel):
 
         songs.append(song_details)
 
-    logging.info(f"{len(songs)} videos found for channel {channel_id}.")
+    logging.debug(f"{len(songs)} videos found for channel {channel_id}.")
 
     return songs

@@ -20,20 +20,14 @@ def rss_checker(rss_channels, videos_per_channel, max_duration):
                 duration = length_checker(song_details)
 
             except (yt_dlp.utils.DownloadError, ValueError) as e:
-                logging.error(
-                    f"Unable to check {song_details['uri']}: {e}"
-                )
+                logging.error(f"Unable to check {song_details['uri']}: {e}")
                 continue
 
             if duration > max_duration:
-                logging.warning(
-                    f"Video too long: {song_details['title']}"
-                )
+                logging.warning(f"Video too long: {song_details['title']}")
                 continue
 
-            logging.info(
-                f"New video found: {song_details['title']}"
-            )
+            logging.info(f"New video found: {song_details['title']}")
 
             new_songs.append(song_details)
 
